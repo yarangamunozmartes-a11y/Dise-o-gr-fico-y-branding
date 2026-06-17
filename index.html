@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    
+    <header>
+    <h1>Estudio Creativo - Venta Directa</h1>
+    <p>Diseño Gráfico Profesional y Branding Corporativo</p>
+</header>
+
+<div class="container">
+
+    <!-- SECCIÓN: INFÓRMESE PRIMERO -->
+    <div class="info-section">
+        <h2>⚠️ Infórmese Primero (Reglas del Sistema)</h2>
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="switchTab('text-tab')">Leer Instrucciones</button>
+            <button class="tab-btn" onclick="switchTab('video-tab')">Ver Video Explicativo</button>
+        </div>
+        
+        <!-- Opción Texto -->
+        <div id="text-tab" class="tab-content active">
+            <p><strong>El proceso de adquisición es binario y directo:</strong><br>
+            1. Revise los paquetes de diseño disponibles en el catálogo.<br>
+            2. De clic en "Comprar Servicio". Se abrirá el código QR oficial de Yape del estudio.<br>
+            3. Realice el pago y presione el botón verde para enviar su comprobante directamente a nuestro WhatsApp corporativo.<br>
+            4. En el chat coordinaremos la entrega de los archivos finales. Si no acepta estos términos, no inicie la transacción.</p>
+        </div>
+
+        <!-- Opción Video -->
+        <div id="video-tab" class="tab-content">
+            <p>Vea en 30 segundos cómo procesamos su requerimiento de diseño sin intermediarios:</p>
+            <div class="video-container">
+                <!-- Reemplazar 'tu-video.mp4' con la ruta de tu archivo de video explicativo en tu repositorio -->
+                <video controls poster="https://via.placeholder.com/800x450/1e293b/38bdf8?text=Miniatura+del+Video">
+                    <source src="video.mp4" type="video/mp4">
+                    Tu navegador no soporta videos nativos.
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: RUTA LOCAL (GOOGLE MAPS) -->
+    <div class="location-box">
+        <p>📍 ¿Te encuentras en San Ramón / Chanchamayo? Evita esperas virtuales.</p>
+        <!-- Reemplazar con el enlace exacto de tu local en Google Maps -->
+        <a href="https://maps.google.com/?q=-11.1245,-75.3578" target="_blank" class="maps-btn">Ver Ubicación en Google Maps e Ir a la Oficina</a>
+    </div>
+
+    <!-- SECCIÓN: CATÁLOGO DE SERVICIOS -->
+    <div class="grid">
+        
+        <!-- Tarjeta 1 -->
+        <div class="card">
+            <div>
+                <h3>Diseño de Logotipo Pro</h3>
+                <div class="price">S/. 150</div>
+                <ul>
+                    <li>3 Propuestas iniciales exclusivas</li>
+                    <li>Formatos editables (AI, PDF, PNG de alta resolución)</li>
+                    <li>Manual de uso de color básico</li>
+                </ul>
+            </div>
+            <button class="buy-btn" onclick="openPayment('Diseño de Logotipo Pro', 150)">Comprar Servicio</button>
+        </div>
+
+        <!-- Tarjeta 2 -->
+        <div class="card">
+            <div>
+                <h3>Branding Identidad Completa</h3>
+                <div class="price">S/. 450</div>
+                <ul>
+                    <li>Logotipo Principal y variantes</li>
+                    <li>Paleta de colores y Tipografías corporativas</li>
+                    <li>Diseño de Tarjeta de presentación y hojas membretadas</li>
+                    <li>Línea gráfica para Redes Sociales (5 plantillas)</li>
+                </ul>
+            </div>
+            <button class="buy-btn" onclick="openPayment('Branding Identidad Completa', 450)">Comprar Servicio</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- VENTANA MODAL: QR DE YAPE Y REDIRECCIÓN A WHATSAPP -->
+<div id="payment-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closePayment()">&times;</span>
+        <h4 id="modal-service-name">Nombre del Servicio</h4>
+        <div class="price" id="modal-service-price" style="color: #10b981; font-size: 1.5rem; font-weight: bold; margin-bottom: 10px;">S/. 0</div>
+        <p style="font-size: 0.9rem; color: #94a3b8;">Escanea el QR para pagar con Yape:</p>
+        
+        <!-- Reemplazar 'tu-qr-yape.png' con la imagen real de tu código QR de Yape -->
+        <img src="qr_yapee.jpg" alt="Código QR Yape Oficial" class="qr_yapee" arlt="Código QR de Yape para realizar el pago" style="width: 200px; height: 200px; margin-bottom: 15px;">
+        
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 5px;">Titular del número:</p>
+        <div class="phone-number">967 483 151</div>
+        
+        <a id="whatsapp-link" href="#" target="_blank" class="whatsapp-redirect-btn">Enviar comprobante a WhatsApp</a>
+    </div>
+</div>
+  <script src="script.js" defer></script>
+
+</body>
+</html>
